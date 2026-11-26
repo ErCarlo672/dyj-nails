@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca · SPA</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#222}
+  header{background:#2b3a55;color:#fff;padding:16px 32px}
+  nav a{color:#cfd8ff;margin-right:16px;text-decoration:none}
+  main{max-width:900px;margin:24px auto;padding:0 16px}
+  table{width:100%;border-collapse:collapse;background:#fff}
+  th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+  th{background:#e8ebf2}
+  pre{background:#1e1f29;color:#9fef00;padding:12px;border-radius:6px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>Biblioteca</h1>
+  <nav><a href="/" data-link>Libros</a><a href="/estado" data-link>Estado de la API</a></nav>
+</header>
+<main id="vista"></main>
+<script>
+  // Router mínimo en el cliente: Nginx devuelve index.html para cualquier ruta (try_files)
+  const vista = document.getElementById('vista');
+  async function render() {
+    if (location.pathname === '/estado') {
+      const info = await (await fetch('/api/info')).json();
+      vista.innerHTML = '<h2>Estado de la API</h2><p>Petición <code>fetch("/api/info")</code> desde <b>' +
+        location.origin + '</b> (mismo origen, sin CORS):</p><pre>' + JSON.stringify(info, null, 2) + '</pre>';
+    } else {
+      const libros = await (await fetch('/api/libros')).json();
+      vista.innerHTML = '<h2>Libros</h2><table><tr><th>ID</th><th>Título</th><th>Autor</th><th>Año</th></tr>' +
+        libros.map(l => `<tr><td>${l.id}</td><td>${l.titulo}</td><td>${l.autor}</td><td>${l.anio}</td></tr>`).join('') +
+        '</table><p>Datos obtenidos con <code>fetch("/api/libros")</code>.</p>';
+    }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-link]');
+    if (a) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); render(); }
+  });
+  window.addEventListener('popstate', render);
+  render();
+</script>
+</body>
+</html>
