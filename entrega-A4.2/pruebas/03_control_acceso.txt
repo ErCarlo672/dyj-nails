@@ -1,0 +1,23 @@
+$ curl -sk -o /dev/null -w '%{http_code}\n' https://dyjnails.des.local/actuator/health
+401
+
+$ curl -sk -u admin:incorrecta -o /dev/null -w '%{http_code}\n' https://dyjnails.des.local/actuator/health
+401
+
+$ curl -sk -u 'admin:Admin2026!' https://dyjnails.des.local/actuator/health
+{"status":"UP","components":{"diskSpace":{"status":"UP","details":{"total":270553174016,"free":64251072512,"threshold":10485760,"path":"/home/user/dyj-nails/entrega-A4.2/backend/.","exists":true}},"ping":{"status":"UP"}}}
+--- Desde una IP NO permitida (127.0.0.2), con la contraseña correcta:
+$ curl -sk --interface 127.0.0.2 -u 'admin:Admin2026!' -o /dev/null -w '%{http_code}\n' https://dyjnails.des.local/actuator/health
+403
+
+$ tail -n 4 /var/log/nginx/error.log
+2026/11/26 13:16:48 [emerg] 1040#1040: socket() [::]:80 failed (97: Address family not supported by protocol)
+2026/11/26 13:17:00 [error] 1061#1061: *11 user "admin": password mismatch, client: 127.0.0.1, server: dyjnails.des.local, request: "GET /actuator/health HTTP/2.0", host: "dyjnails.des.local"
+2026/11/26 13:17:00 [error] 1061#1061: *14 access forbidden by rule, client: 127.0.0.2, server: dyjnails.des.local, request: "GET /actuator/health HTTP/2.0", host: "dyjnails.des.local"
+
+$ grep actuator /var/log/nginx/access.log | tail -n 4
+127.0.0.1 - - [26/Nov/2026:13:17:00 +0000] "GET /actuator/health HTTP/2.0" 401 172 "-" "curl/8.5.0"
+127.0.0.1 - admin [26/Nov/2026:13:17:00 +0000] "GET /actuator/health HTTP/2.0" 401 172 "-" "curl/8.5.0"
+127.0.0.1 - admin [26/Nov/2026:13:17:00 +0000] "GET /actuator/health HTTP/2.0" 200 221 "-" "curl/8.5.0"
+127.0.0.2 - admin [26/Nov/2026:13:17:00 +0000] "GET /actuator/health HTTP/2.0" 403 146 "-" "curl/8.5.0"
+

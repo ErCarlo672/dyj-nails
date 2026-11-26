@@ -1,0 +1,23 @@
+$ curl -sk https://dyjnails.des.local/api/servicios
+[{"id":1,"nombre":"Manicura semipermanente","precio":20.0},{"id":2,"nombre":"Uñas de gel","precio":35.0},{"id":3,"nombre":"Nail art (por uña)","precio":3.0},{"id":4,"nombre":"Pedicura completa","precio":28.0}]
+
+$ curl -sk https://dyjnails.des.local/api/info
+{"scheme":"https","secure":true,"serverName":"dyjnails.des.local","serverPort":443,"remoteAddr":"127.0.0.1","requestURL":"https://dyjnails.des.local/api/info","enlaceGenerado":"https://dyjnails.des.local/api/servicios"}
+
+$ curl -sk -H 'Origin: https://dyjnails.des.local' -D - https://dyjnails.des.local/api/servicios -o /dev/null
+HTTP/2 200 
+server: nginx
+date: Thu, 26 Nov 2026 13:17:00 GMT
+content-type: application/json
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+
+$ curl -sk -o /dev/null -w 'SPA ruta interna /reservas -> %{http_code} %{content_type}\n' https://dyjnails.des.local/reservas
+SPA ruta interna /reservas -> 200 text/html
+
+--- Acceso directo al backend (sin Nginx, sin cabeceras) para comparar:
+$ curl -s http://127.0.0.1:8080/api/info
+{"scheme":"http","secure":false,"serverName":"127.0.0.1","serverPort":8080,"remoteAddr":"127.0.0.1","requestURL":"http://127.0.0.1:8080/api/info","enlaceGenerado":"http://127.0.0.1:8080/api/servicios"}
