@@ -1,4 +1,4 @@
-package es.dyjnails.api;
+package es.des.api;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

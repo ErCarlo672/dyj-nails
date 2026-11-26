@@ -1,22 +1,22 @@
-$ curl -sI http://dyjnails.des.local/servicios?x=1
+$ curl -sI http://app.des.local/libros?x=1
 HTTP/1.1 301 Moved Permanently
 Server: nginx
-Date: Thu, 26 Nov 2026 13:17:00 GMT
+Date: Thu, 26 Nov 2026 13:49:20 GMT
 Content-Type: text/html
 Content-Length: 162
 Connection: keep-alive
-Location: https://dyjnails.des.local/servicios?x=1
+Location: https://app.des.local/libros?x=1
 
 
-$ curl -vk https://dyjnails.des.local/ -o /dev/null
+$ curl -vk https://app.des.local/ -o /dev/null
 * Uses proxy env variable no_proxy == '*'
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host dyjnails.des.local:443 was resolved.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host app.des.local:443 was resolved.
 * IPv6: (none)
 * IPv4: 127.0.0.1
 *   Trying 127.0.0.1:443...
-* Connected to dyjnails.des.local (127.0.0.1) port 443
+* Connected to app.des.local (127.0.0.1) port 443
 * ALPN: curl offers h2,http/1.1
 } [5 bytes data]
 * TLSv1.3 (OUT), TLS handshake, Client hello (1):
@@ -26,7 +26,7 @@ $ curl -vk https://dyjnails.des.local/ -o /dev/null
 * TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
 { [19 bytes data]
 * TLSv1.3 (IN), TLS handshake, Certificate (11):
-{ [1023 bytes data]
+{ [955 bytes data]
 * TLSv1.3 (IN), TLS handshake, CERT verify (15):
 { [264 bytes data]
 * TLSv1.3 (IN), TLS handshake, Finished (20):
@@ -38,46 +38,46 @@ $ curl -vk https://dyjnails.des.local/ -o /dev/null
 * SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
 * ALPN: server accepted h2
 * Server certificate:
-*  subject: C=ES; ST=Granada; O=DYJ Nails (DAW); CN=dyjnails.des.local
-*  start date: Nov 26 13:16:32 2026 GMT
-*  expire date: Nov 26 13:16:32 2027 GMT
-*  issuer: C=ES; ST=Granada; O=DYJ Nails (DAW); CN=dyjnails.des.local
+*  subject: C=ES; O=DES (DAW); CN=app.des.local
+*  start date: Nov 26 13:48:50 2026 GMT
+*  expire date: Nov 26 13:48:50 2027 GMT
+*  issuer: C=ES; O=DES (DAW); CN=app.des.local
 *  SSL certificate verify result: self-signed certificate (18), continuing anyway.
 *   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
 } [5 bytes data]
 * using HTTP/2
-* [HTTP/2] [1] OPENED stream for https://dyjnails.des.local/
+* [HTTP/2] [1] OPENED stream for https://app.des.local/
 * [HTTP/2] [1] [:method: GET]
 * [HTTP/2] [1] [:scheme: https]
-* [HTTP/2] [1] [:authority: dyjnails.des.local]
+* [HTTP/2] [1] [:authority: app.des.local]
 * [HTTP/2] [1] [:path: /]
 * [HTTP/2] [1] [user-agent: curl/8.5.0]
 * [HTTP/2] [1] [accept: */*]
 } [5 bytes data]
 > GET / HTTP/2
-> Host: dyjnails.des.local
+> Host: app.des.local
 > User-Agent: curl/8.5.0
 > Accept: */*
 > 
 { [5 bytes data]
 * TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
-{ [281 bytes data]
+{ [265 bytes data]
 * TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
-{ [281 bytes data]
+{ [265 bytes data]
 * old SSL session ID is stale, removing
 { [5 bytes data]
 < HTTP/2 200 
 < server: nginx
-< date: Thu, 26 Nov 2026 13:17:00 GMT
+< date: Thu, 26 Nov 2026 13:49:20 GMT
 < content-type: text/html
-< content-length: 21773
-< last-modified: Thu, 26 Nov 2026 13:16:32 GMT
-< etag: "6b083130-550d"
+< content-length: 2045
+< last-modified: Thu, 26 Nov 2026 13:48:50 GMT
+< etag: "6b0838c2-7fd"
 < cache-control: no-cache
 < strict-transport-security: max-age=31536000; includeSubDomains
 < accept-ranges: bytes
 < 
-{ [21773 bytes data]
-100 21773  100 21773    0     0  2821k      0 --:--:-- --:--:-- --:--:-- 3037k
-* Connection #0 to host dyjnails.des.local left intact
+{ [2045 bytes data]
+100  2045  100  2045    0     0   344k      0 --:--:-- --:--:-- --:--:--  399k
+* Connection #0 to host app.des.local left intact
 
